@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f6f5f8">
+	<title>SplitMate — Smart Expense Manager</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/app.css">
+	<script src="/app.js" defer></script>
+</head>
+<body>
+	<div id="splash-screen" class="splash-screen" aria-label="Loading SplitMate">
+		<div class="splash-content">
+			<div class="splash-logo">
+				<svg viewBox="0 0 64 64" role="img" aria-label="SplitMate wallet">
+					<path d="M12 19.5A5.5 5.5 0 0 1 17.5 14h31A5.5 5.5 0 0 1 54 19.5v4H14a6 6 0 0 0-6 6v-10Z"/>
+					<path d="M8 29.5a6 6 0 0 1 6-6h40v25a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6v-19Z"/>
+					<path d="M41 34h13v11H41a5.5 5.5 0 0 1 0-11Z"/>
+					<circle cx="42" cy="39.5" r="1.25"/>
+					<path d="M25 29c-4.2 0-6.5 2-6.5 4.5s2.2 3.6 6.5 4.5 6.5 2 6.5 4.5S29.2 47 25 47m0-21v24"/>
+				</svg>
+			</div>
+			<div class="splash-name">SplitMate</div>
+			<p>Track your money. Split expenses. Stay balanced.</p>
+			<div class="splash-progress"><span></span></div>
+		</div>
+	</div>
+
+	<div id="app-shell" class="app-shell hidden">
+		<div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+		<aside id="sidebar" class="sidebar">
+			<a href="#" class="brand" data-page="dashboard"><span class="brand-mark">S</span><span>SplitMate</span></a>
+			<div class="side-label">YOUR MONEY</div>
+			<nav class="main-nav" aria-label="Main navigation">
+				<button class="nav-link" data-page="dashboard"><span class="nav-icon" data-icon="grid"></span><span class="nav-text">Dashboard</span></button>
+				<button class="nav-link" data-page="personal"><span class="nav-icon" data-icon="wallet"></span><span class="nav-text">Personal Expenses</span></button>
+				<button class="nav-link" data-page="groupExpenses"><span class="nav-icon" data-icon="arrows"></span><span class="nav-text">Group Expenses</span></button>
+				<button class="nav-link" data-page="groups"><span class="nav-icon" data-icon="users"></span><span class="nav-text">My Groups</span></button>
+				<button class="nav-link" data-page="balances"><span class="nav-icon" data-icon="scale"></span><span class="nav-text">Balances</span></button>
+				<button class="nav-link" data-page="analytics"><span class="nav-icon" data-icon="chart"></span><span class="nav-text">Analytics</span></button>
+				<button class="nav-link" data-page="transactions"><span class="nav-icon" data-icon="receipt"></span><span class="nav-text">Transaction History</span></button>
+			</nav>
+			<div class="side-label side-label-lower">PREFERENCES</div>
+			<nav class="main-nav" aria-label="Preferences">
+				<button class="nav-link" data-page="settings"><span class="nav-icon" data-icon="settings"></span><span class="nav-text">Settings</span></button>
+			</nav>
+			<div class="sidebar-bottom">
+				<div class="user-chip"><span class="avatar">S</span><span class="user-chip-copy"><strong>Local workspace</strong><small>Single-user mode</small></span></div>
+				<button class="nav-link" data-action="collapse"><span class="nav-icon" data-icon="collapse"></span><span class="nav-text">Collapse sidebar</span></button>
+			</div>
+		</aside>
+
+		<div class="main-column">
+			<header class="topbar">
+				<button class="icon-button mobile-menu" type="button" aria-label="Toggle navigation" data-action="menu"><span data-icon="menu"></span></button>
+				<button class="icon-button desktop-collapse" type="button" aria-label="Collapse sidebar" data-action="collapse"><span data-icon="collapse"></span></button>
+				<div class="breadcrumbs"><span>SplitMate</span><span class="crumb-divider">/</span><strong id="page-title">Dashboard</strong></div>
+				<div class="topbar-actions">
+					<button class="icon-button" type="button" aria-label="Toggle theme" data-action="theme"><span data-icon="theme"></span></button>
+					<button class="button button-primary button-small" type="button" data-action="add-personal"><span data-icon="plus"></span><span>Add expense</span></button>
+				</div>
+			</header>
+			<main id="page-content" class="page-content" tabindex="-1"></main>
+		</div>
+	</div>
+	<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
